@@ -15,7 +15,7 @@ jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       security-events: write
       contents: read
@@ -24,7 +24,7 @@ jobs:
       matrix:
         include:
           - language: java-kotlin
-            build-mode: none
+            build-mode: manual
           - language: actions
             build-mode: none
     steps:
@@ -38,6 +38,26 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
+
+      - name: Set up JDK
+        if: matrix.build-mode == 'manual'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        if: matrix.build-mode == 'manual'
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      # --no-build-cache: tasks restored FROM-CACHE are not compiled, so CodeQL would see no Kotlin/Java code
+      - name: Build (for CodeQL)
+        if: matrix.build-mode == 'manual'
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-build-cache --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3072m \
+            -Pkotlin.compiler.execution.strategy=in-process --stacktrace \
+            compileDebugKotlin compileLibreDebugKotlin compileDebugJavaWithJavac compileLibreDebugJavaWithJavac
 
       - name: Analyze
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6

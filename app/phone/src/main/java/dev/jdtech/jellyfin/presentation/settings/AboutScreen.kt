@@ -47,6 +47,7 @@ import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import dev.jdtech.jellyfin.BuildConfig
 import dev.jdtech.jellyfin.R
+import dev.jdtech.jellyfin.StudioBadge
 import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.presentation.theme.FindroidTheme
 import dev.jdtech.jellyfin.presentation.theme.spacings
@@ -174,7 +175,7 @@ fun AboutScreen(navigateBack: () -> Unit) {
                                     )
                                 }
                             }
-                            Spacer(Modifier.height(MaterialTheme.spacings.small))
+                            StudioBadge()
                         }
                     }
                 }

@@ -81,6 +81,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.core.splashscreen)
     implementation(projects.core)
     implementation(projects.data)
     implementation(projects.player.core)

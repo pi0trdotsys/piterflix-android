@@ -1,5 +1,5 @@
 [versions]
-coreSplashscreen = "1.0.1"
+coreSplashscreen = "1.2.0"
 aboutlibraries = "15.3.0"
 android-plugin = "9.4.1"
 androidx-activity = "1.13.0"

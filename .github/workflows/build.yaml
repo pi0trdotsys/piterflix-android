@@ -5,6 +5,14 @@ on:
   pull_request:
 
 jobs:
+  locales:
+    name: English and Polish texts
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Check that no text is missing
+        run: python3 tools/check_locales.py
   assemble:
     name: Assemble
     runs-on: ubuntu-26.04

@@ -19,12 +19,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import dev.jdtech.jellyfin.core.R as CoreR
 import dev.jdtech.jellyfin.core.presentation.dummy.dummyMovie
 import dev.jdtech.jellyfin.film.presentation.home.HomeAction
 import dev.jdtech.jellyfin.models.FindroidItem
@@ -74,7 +76,7 @@ fun HomeCarouselItem(item: FindroidItem, onAction: (HomeAction) -> Unit) {
                     else -> emptyList()
                 }
             Text(
-                text = "PITERFLIX  •  POLECANE",
+                text = "PITERFLIX  •  ${stringResource(CoreR.string.featured)}",
                 color = Color(0xFFE50914),
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp,
@@ -97,7 +99,7 @@ fun HomeCarouselItem(item: FindroidItem, onAction: (HomeAction) -> Unit) {
                 fontWeight = FontWeight.Black,
             )
             Text(
-                text = "ⓘ  Więcej informacji",
+                text = "ⓘ  ${stringResource(CoreR.string.more_information)}",
                 color = Color.White,
                 style = MaterialTheme.typography.labelLarge,
             )

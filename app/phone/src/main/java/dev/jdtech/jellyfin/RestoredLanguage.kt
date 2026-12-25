@@ -6,12 +6,15 @@ import android.os.Build
 import java.util.Locale
 
 /**
- * From Android 13 on the system keeps a screen in the recent apps together with its language. When the language of the
- * app is changed in the phone's settings while the process is gone, the screen comes back in the previous one. Setting
- * the same choice again makes Android correct it.
+ * From Android 13 on the system keeps a screen in the recent apps together with its language. When
+ * the language of the app is changed in the phone's settings while the process is gone, the screen
+ * comes back in the previous one. Setting the same choice again makes Android correct it.
  */
 object RestoredLanguage {
-    /** Once per process: afterwards Android changes the language by itself, and the screen must not restart in a loop. */
+    /**
+     * Once per process: afterwards Android changes the language by itself, and the screen must not
+     * restart in a loop.
+     */
     private var checked = false
 
     fun correct(screen: Activity) {
@@ -25,7 +28,10 @@ object RestoredLanguage {
         }
     }
 
-    /** Whether the screen is in another language than the chosen one or, without a choice, than the phone. */
+    /**
+     * Whether the screen is in another language than the chosen one or, without a choice, than the
+     * phone.
+     */
     private fun outdated(screen: Locale?, expected: Locale?): Boolean =
         screen != null && expected != null && screen.stripExtensions() != expected.stripExtensions()
 }

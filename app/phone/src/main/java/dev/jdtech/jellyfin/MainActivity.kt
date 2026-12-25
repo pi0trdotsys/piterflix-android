@@ -20,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         showAppSplash()
         super.onCreate(savedInstanceState)
+        RestoredLanguage.correct(this)
 
         enableEdgeToEdge()
 
